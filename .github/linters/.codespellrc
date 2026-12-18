@@ -1,2 +1,0 @@
-[codespell]
-skip = */tests/*,tests/**,*/composer.lock,*/composer.json

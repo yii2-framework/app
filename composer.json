@@ -1,79 +1,83 @@
 {
-    "name": "yii2-extensions/app-basic",
+    "name": "yii2-framework/app",
     "type": "project",
-    "description": "Web Application Basic",
+    "description": "Yii2 web application created by yii-installer with the bootstrap, nginx and vscode layers.",
     "keywords": [
-        "yii2-extensions",
+        "yii2",
         "application",
-        "basic",
-        "web"
+        "bootstrap",
+        "nginx",
+        "docker"
     ],
-    "minimum-stability": "dev",
     "license": "BSD-3-Clause",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
     "require": {
-        "php": ">=8.2",
-        "php-forge/foxy": "^0.2",
-        "ui-awesome/html-svg": "^0.3",
-        "vlucas/phpdotenv": "^5.6",
-        "yiisoft/yii2": "^2.0.54|^22",
-        "yiisoft/yii2-bootstrap5": "^2.0.50|^22"
-    },
-    "require-dev": {
-        "codeception/c3": "^2.8",
-        "codeception/codeception": "^5.0.0",
-        "codeception/lib-innerbrowser": "^4.0",
-        "codeception/module-asserts": "^3.0",
-        "codeception/module-filesystem": "^3.0",
-        "codeception/module-phpbrowser": "^3.0",
-        "codeception/module-yii2": "^1.1",
-        "codeception/verify": "^3.0",
-        "maglnet/composer-require-checker": "^4.6",
-        "php-forge/coding-standard": "^0.1",
-        "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan-strict-rules": "^2.0.3",
-        "symfony/browser-kit": "^6.3",
-        "symfony/process": "^6.3",
-        "yii2-extensions/phpstan": "^0.3.0",
-        "yiisoft/yii2-debug": "^2.1.27|^22",
-        "yiisoft/yii2-gii": "^2.2.7|^22"
+        "php-forge/foxy": "^0.4",
+        "yii2-extensions/bootstrap6": "^0.1",
+        "yii2-framework/starter": "^0.1.0",
+        "yii2-framework/starter-frontend": "^0.1.0",
+        "yii2-framework/starter-runtime": "^0.1.1",
+        "yiisoft/yii2-jquery": "^1.0@dev"
     },
     "autoload": {
         "psr-4": {
-            "app\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "app\\tests\\": "tests/"
+            "app\\": "src"
         }
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
+        },
+        "scaffold": {
+            "allowed-packages": [
+                "yii2-framework/starter",
+                "yii2-framework/starter-frontend",
+                "yii2-framework/starter-runtime"
+            ],
+            "layer": {
+                "yii2-framework/starter-frontend": "bootstrap",
+                "yii2-framework/starter-runtime": [
+                    "nginx",
+                    "vscode"
+                ]
+            }
+        },
+        "yii\\composer\\Installer::postCreateProject": {
+            "setPermission": [
+                {
+                    "runtime": "0775",
+                    "public/assets": "0775",
+                    "yii": "0755"
+                }
+            ]
+        },
+        "yii\\composer\\Installer::postInstall": {
+            "generateCookieValidationKey": [
+                "config/params.php"
+            ]
         }
     },
     "config": {
         "allow-plugins": {
-            "codeception/c3": true,
+            "php-forge/scaffold": true,
             "yiisoft/yii2-composer": true,
-            "composer/installers": true,
-            "php-forge/foxy": true,
-            "phpstan/extension-installer": true
-        }
+            "php-forge/foxy": true
+        },
+        "sort-packages": true
     },
     "scripts": {
-        "check-dependencies": "./vendor/bin/composer-require-checker check",
-        "ecs": "./vendor/bin/ecs --fix",
-        "rector": "./vendor/bin/rector process src",
-        "static": "./vendor/bin/phpstan analyse src --memory-limit=-1",
-        "sync-metadata": [
-            "curl -fsSL -o .editorconfig https://raw.githubusercontent.com/yii2-extensions/template/main/.editorconfig",
-            "curl -fsSL -o .gitattributes https://raw.githubusercontent.com/yii2-extensions/template/main/.gitattributes",
-            "curl -fsSL -o .gitignore https://raw.githubusercontent.com/yii2-extensions/template/main/.gitignore",
-            "curl -fsSL -o infection.json5 https://raw.githubusercontent.com/yii2-extensions/template/main/infection.json5",
-            "curl -fsSL -o phpstan.neon https://raw.githubusercontent.com/yii2-extensions/template/main/phpstan.neon",
-            "curl -fsSL -o phpunit.xml.dist https://raw.githubusercontent.com/yii2-extensions/template/main/phpunit.xml.dist"
+        "post-create-project-cmd": [
+            "yii\\composer\\Installer::postCreateProject",
+            "yii\\composer\\Installer::postInstall"
         ],
-        "tests": "./vendor/bin/codecept run --env php-builtin"
+        "post-install-cmd": [
+            "yii\\composer\\Installer::postInstall",
+            "@php docker/host-user.php"
+        ],
+        "post-update-cmd": [
+            "yii\\composer\\Installer::postInstall",
+            "@php docker/host-user.php"
+        ]
     }
 }
