@@ -17,6 +17,7 @@
 - Enh #237: Update PHP requirement to `8.2` in `composer.json` and adjust PHP versions in `build.yml` (@terabytesoftw)
 - feat!: replace the hand-maintained application with a manifest that Composer assembles from the starter and its layers.
 - fix(license): remove `SPDX-License-Identifier` from `LICENSE` file.
+- ci: add the `security` workflow, which runs Gitleaks and Zizmor on every pull request and push.
 
 ## 0.1.2 October 8, 2025
 
@@ -44,4 +45,4 @@
 
 ## 0.1.0 August 31, 2025
 
-- Initial release
+- feat: initial development release.
