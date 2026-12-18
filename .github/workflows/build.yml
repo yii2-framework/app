@@ -46,9 +46,16 @@ jobs:
       # composer install lets scaffold copy the files of the starter and of the layers, then npm installs their assets.
       - name: Assemble the application.
         env:
+          PHP_VERSION: ${{ matrix.php }}
+        run: |
+          flags=()
+
           # `ezyang/htmlpurifier`, which `yiisoft/yii2` requires, does not allow PHP 8.6 yet.
-          COMPOSER_FLAGS: ${{ matrix.php == '8.6' && '--ignore-platform-req=php' || '' }}
-        run: composer install --no-interaction --no-progress ${COMPOSER_FLAGS}
+          if [[ "${PHP_VERSION}" == "8.6" ]]; then
+            flags+=(--ignore-platform-req=php)
+          fi
+
+          composer install --no-interaction --no-progress "${flags[@]}"
 
       - name: Apply the migrations.
         run: php yii migrate --interactive=0
