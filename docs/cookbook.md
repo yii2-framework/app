@@ -1,7 +1,8 @@
 # Cookbook
 
 How to change a clone of this repository with `vendor/bin/scaffold`. To create an application from nothing, use the
-commands of the [README](../README.md#create-your-own). Every command here ran as written, with PHP 8.5.
+commands of the [README](../README.md#create-your-own). Every command here ran as written, with PHP 8.5; on PHP 8.6, add
+`--ignore-platform-req=php` to every Composer command.
 
 ## Branches of `yii2-extensions/app-basic`
 

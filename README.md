@@ -28,8 +28,8 @@
 
 ### Run this application
 
-It needs PHP 8.3 or higher with Composer, npm and Docker. On PHP 8.6, add `--ignore-platform-req=php` to
-`composer install`.
+It needs PHP 8.3 or higher with Composer, npm and Docker. On PHP 8.6, add `--ignore-platform-req=php` to every Composer
+command.
 
 ```bash
 git clone https://github.com/yii2-framework/app.git
@@ -45,6 +45,8 @@ the files of the starter and its layers into the clone, and `.gitignore` keeps t
 ### Create your own
 
 Install [`yii-installer`](https://github.com/yii2-framework/installer), then run the command of the web server you want.
+The script installs the Linux x86-64 binary; on another system, download `yii-installer.phar` from the
+[latest release](https://github.com/yii2-framework/installer/releases/latest) and run it with PHP 8.3 or higher.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/yii2-framework/installer/main/install.sh | sh
