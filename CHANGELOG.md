@@ -1,6 +1,6 @@
 # ChangeLog
 
-## 0.1.3 Under development
+## 0.2.0 Under development
 
 - Bug #204: Add YAML front matter to configuration files for consistency (@terabytesoftw)
 - Bug #210: Update `.editorconfig` and `.gitignore` for improved consistency and clarity (@terabytesoftw)
@@ -15,6 +15,7 @@
 - Bug #230: Add section for automated refactoring using `Rector` in testing documentation (@terabytesoftw)
 - Enh #236: Add `.codespellrc` configuration to skip specific files and directories for spell checking (@terabytesoftw)
 - Enh #237: Update PHP requirement to `8.2` in `composer.json` and adjust PHP versions in `build.yml` (@terabytesoftw)
+- feat!: replace the hand-maintained application with a manifest that Composer assembles from the starter and its layers.
 
 ## 0.1.2 October 8, 2025
 
