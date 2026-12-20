@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.2.1 Under development
 
+- chore: update `.gitattributes` and build workflow to ignore docs directory; remove outdated cookbook documentation.
+
 ## 0.2.0 December 20, 2026
 
 - fix: add YAML front matter to configuration files for consistency.
