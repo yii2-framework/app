@@ -56,6 +56,10 @@ jobs:
 
           composer install --no-interaction --no-progress "${flags[@]}"
 
+      # The hook that runs after composer install reports a failed synchronization without failing Composer.
+      - name: Synchronize the agent skills.
+        run: composer skills:update
+
       - name: Apply the migrations.
         run: php yii migrate --interactive=0
 

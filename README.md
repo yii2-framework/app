@@ -21,7 +21,7 @@
 
 <p align="center">
     <strong>The Yii 22.0 application that <code>yii-installer</code> creates</strong><br>
-    <em>Assembled by Composer from the starter and its <code>bootstrap</code>, <code>nginx</code> and <code>vscode</code> layers</em>
+    <em>Assembled by Composer from the starter and its <code>bootstrap</code>, <code>nginx</code>, <code>vscode</code> and <code>skills</code> layers</em>
 </p>
 
 ## Quick start
