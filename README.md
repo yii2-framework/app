@@ -113,15 +113,13 @@ docker compose up --detach --wait
 
 ## Documentation
 
-- 🍳 [Cookbook](docs/cookbook.md): change the web server of a clone, and add React or Vue, PHP extensions, Xdebug on
-  every request or PhpStorm.
+- 🍳 [Change an application with scaffold](https://yii2-framework.github.io/docs/change-application/): change the web
+  server or the frontend of a clone, and add PHP extensions, Xdebug on every request or PhpStorm.
 - 🚀 [Create an application with the installer](https://yii2-framework.github.io/docs/create-application/)
 - 🧱 [Starter](https://yii2-framework.github.io/docs/development-tools/starter/),
   [Starter Frontend](https://yii2-framework.github.io/docs/development-tools/starter-frontend/) and
   [Starter Runtime](https://yii2-framework.github.io/docs/development-tools/starter-runtime/): what each layer ships and
   its settings.
-
-Formerly `yii2-extensions/app-basic`; that code stays at its tags, `0.1.0` to `0.1.2`.
 
 ## Package information
 
