@@ -120,7 +120,7 @@ docker compose up --detach --wait
   [Starter Frontend](https://yii2-framework.github.io/docs/development-tools/starter-frontend/) and
   [Starter Runtime](https://yii2-framework.github.io/docs/development-tools/starter-runtime/): what each layer ships and
   its settings.
-  
+
 ## Package information
 
 [![PHP](https://img.shields.io/badge/%3E%3D8.3-777BB4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.3/en.php)
