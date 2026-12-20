@@ -1,3 +1,7 @@
+# agent skills, synchronized by llm/skills on every Composer install and update
+/.agents/skills
+/.claude/skills
+
 # files of yii2-framework/starter and of the layers, copied by php-forge/scaffold on composer install
 /.vscode/
 /compose.yaml
@@ -8,6 +12,7 @@
 /resources/
 /runtime/
 /scaffold-lock.json
+/skills.json
 /src/
 /yii
 
